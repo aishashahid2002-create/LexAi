@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "compiledAt": "2026-11-26",
+  "scope": {
+    "jurisdiction": "general",
+    "description": "General contract-review issue-spotting concepts for informational use. This is not a complete legal corpus and does not state the law of any jurisdiction.",
+    "limitations": [
+      "A retrieved concept is a prompt for review, not a finding that a term is legally required, missing, invalid, unfair, or unenforceable.",
+      "Applicability depends on governing law, transaction type, parties, facts, and current legislation.",
+      "Do not infer that a clause is absent unless the full extracted text was reviewed; extraction may omit content and long documents may be truncated.",
+      "The linked instruments are official international materials with limited scope; model laws and principles are not automatically binding domestic law.",
+      "Review prompts without a linked source are editorial issue-spotting aids, not statements of legal rules.",
+      "BM25 retrieval is lexical. A missing match does not mean a topic is irrelevant, and a match does not prove a legal problem."
+    ]
+  },
+  "analysisGuidance": {
+    "evidenceRules": [
+      "Tie each finding to a short exact phrase or clause from the extracted text.",
+      "Separate what the document says from the review question or possible consequence.",
+      "Do not call a clause missing unless the complete relevant document text is available; OCR, extraction, or truncation can omit it.",
+      "Do not treat a retrieved guide, glossary item, or source as proof that a provision is legally required or applicable.",
+      "If a topic appears relevant but no reliable text evidence is present, ask a question rather than inventing a finding."
+    ],
+    "riskLabels": {
+      "meaning": "Low, medium, and high are preliminary review-priority labels based only on the visible wording, not legal severity, probability, validity, or enforceability.",
+      "low": "Use for a clarity question or a limited wording concern with no apparent significant exposure in the supplied text.",
+      "medium": "Use when specific wording is materially ambiguous, asymmetric, or could affect an important obligation; explain what context is missing.",
+      "high": "Reserve for explicit wording that appears to create substantial exposure on its face. Quote the wording and state why context or local law could change the assessment.",
+      "prohibitedBasis": "Never assign a high risk merely because a commonly used clause is absent, a retrieval entry matched, or a source discusses a topic."
+    },
+    "retrievalMethod": "Local BM25 ranks general knowledge records by shared English terms. It is not semantic search, legal research, or a completeness check."
+  },
+  "sources": [
+    {
+      "id": "unidroit-picc-2016",
+      "title": "UNIDROIT Principles of International Commercial Contracts 2016",
+      "url": "https://www.unidroit.org/instruments/commercial-contracts/unidroit-principles-2016/",
+      "publisher": "International Institute for the Unification of Private Law (UNIDROIT)",
+      "scopeNote": "An international commercial-contract principles instrument. It is not automatically the governing law; its relevance depends on agreement and applicable legal rules."
+    },
+    {
+      "id": "uncitral-cisg",
+      "title": "United Nations Convention on Contracts for the International Sale of Goods (CISG)",
+      "url": "https://uncitral.un.org/en/texts/salegoods/conventions/sale_of_goods/cisg",
+      "publisher": "United Nations Commission on International Trade Law (UNCITRAL)",
+      "scopeNote": "Limited to qualifying international sales of goods. It does not generally cover consumer sales or services, and some matters are outside its scope."
+    },
+    {
+      "id": "uncitral-mlec",
+      "title": "UNCITRAL Model Law on Electronic Commerce",
+      "url": "https://uncitral.un.org/en/texts/ecommerce/modellaw/electronic_commerce",
+      "publisher": "United Nations Commission on International Trade Law (UNCITRAL)",
+      "scopeNote": "A model law for legislative adoption, not a law that automatically applies in every jurisdiction."
+    },
+    {
+      "id": "uncitral-electronic-communications-2005",
+      "title": "United Nations Convention on the Use of Electronic Communications in International Contracts",
+      "url": "https://uncitral.un.org/en/texts/ecommerce/conventions/electronic_communications",
+      "publisher": "United Nations Commission on International Trade Law (UNCITRAL)",
+      "scopeNote": "An international convention with defined territorial and subject-matter scope; whether it applies depends on its conditions and applicable conflict-of-law rules."
+    },
+    {
+      "id": "uncitral-arbitration-model-law",
+      "title": "UNCITRAL Model Law on International Commercial Arbitration",
+      "url": "https://uncitral.un.org/en/texts/arbitration/modellaw/commercial_arbitration",
+      "publisher": "United Nations Commission on International Trade Law (UNCITRAL)",
+      "scopeNote": "A model law intended to assist national legislative reform. It applies as domestic law only where enacted, subject to the enactment and applicable law."
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "formation-and-acceptance",
+      "kind": "review-guide",
+      "title": "Agreement formation and acceptance",
+      "content": "Check whether the text identifies the parties, the proposed exchange, and how agreement or acceptance is recorded. Do not decide that a contract was formed from wording alone: formation rules and required elements vary by jurisdiction and context.",
+      "reviewPrompts": [
+        "Does the document describe what each party agrees to do?",
+        "Are acceptance, effective date, and any conditions expressed clearly?",
+        "Are referenced schedules or incorporated terms available?"
+      ],
+      "signals": ["unclear acceptance", "conflicting versions", "unavailable incorporated terms", "unsigned draft presented as final"],
+      "retrievalTerms": ["agreement", "accept", "acceptance", "offer", "proposal", "formation", "effective date", "mutual assent", "contract", "signature", "signed"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "parties-and-authority",
+      "kind": "review-guide",
+      "title": "Parties and signing authority",
+      "content": "Check whether the contracting entities and contact details are identifiable and whether the document states who signs for each party. The text alone cannot verify identity, company status, authority, or whether a signature is genuine.",
+      "reviewPrompts": [
+        "Are legal names and party roles consistent throughout?",
+        "Does each signature block identify the signatory and their stated role?",
+        "Are addresses and notice details consistent?"
+      ],
+      "signals": ["different names for the same party", "missing party details", "unclear representative", "signature or authority not evidenced"],
+      "retrievalTerms": ["party", "parties", "company", "entity", "buyer", "seller", "client", "supplier", "contractor", "representative", "authorized", "authority", "signatory", "signature"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "scope-and-deliverables",
+      "kind": "review-guide",
+      "title": "Scope, deliverables, and acceptance",
+      "content": "Check whether the work, goods, service levels, milestones, acceptance process, and change process are described in measurable terms. Vague scope or acceptance wording can make expectations difficult to compare, but is not by itself a legal conclusion.",
+      "reviewPrompts": [
+        "Are deliverables, quantities, quality, milestones, and dependencies described?",
+        "Is there a test, review period, or process for rejecting or correcting work?",
+        "How are scope changes approved and priced?"
+      ],
+      "signals": ["undefined deliverables", "subjective acceptance", "missing change-control process", "inconsistent milestone dates"],
+      "retrievalTerms": ["scope", "services", "service", "work", "deliverable", "delivery", "milestone", "acceptance", "specification", "quantity", "quality", "change request", "variation"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "price-payment-and-tax",
+      "kind": "review-guide",
+      "title": "Price, payment, expenses, and tax",
+      "content": "Check the amount or pricing method, currency, invoice requirements, payment trigger and due date, expense approval, and tax allocation. Flag internal ambiguity or missing details as questions; do not assume a universal default payment rule.",
+      "reviewPrompts": [
+        "Can the total price or calculation method be determined from the document?",
+        "When are invoices issued and payment due?",
+        "Are expenses, late charges, withholding, and taxes addressed consistently?"
+      ],
+      "signals": ["unclear payment trigger", "open-ended expenses", "conflicting rates", "missing currency or tax treatment"],
+      "retrievalTerms": ["price", "fee", "fees", "payment", "pay", "invoice", "due", "late fee", "interest", "expense", "cost", "currency", "tax", "withholding", "compensation", "deposit"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "term-renewal-termination",
+      "kind": "review-guide",
+      "title": "Term, renewal, suspension, and termination",
+      "content": "Check the start and end of the relationship, renewal mechanism, notice period, termination rights, cure periods, suspension, and consequences of ending. Different triggers or periods across clauses may conflict.",
+      "reviewPrompts": [
+        "Is the initial term and renewal process clear?",
+        "Can each party identify how and when it may terminate or suspend?",
+        "What happens to fees, work in progress, data, and continuing obligations after termination?"
+      ],
+      "signals": ["automatic renewal without clear notice timing", "one-sided or unclear termination trigger", "conflicting notice periods", "no stated transition obligations"],
+      "retrievalTerms": ["term", "duration", "renew", "renewal", "automatic renewal", "terminate", "termination", "cancel", "cancellation", "suspend", "suspension", "notice period", "cure period", "expiration"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "confidentiality",
+      "kind": "review-guide",
+      "title": "Confidentiality and permitted disclosure",
+      "content": "Check what information is covered, permitted uses, allowed disclosures, safeguards, duration, and return or deletion obligations. The appropriate scope and duration depend on the information and applicable law.",
+      "reviewPrompts": [
+        "Are confidential information and permitted purposes described?",
+        "Are disclosures to employees, advisers, affiliates, or authorities handled?",
+        "Are duration and return or deletion requirements workable?"
+      ],
+      "signals": ["undefined protected information", "unlimited use", "no permitted-disclosure process", "unclear survival after termination"],
+      "retrievalTerms": ["confidential", "confidentiality", "non-disclosure", "nda", "disclose", "disclosure", "secret", "proprietary", "return information", "destroy records"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "data-protection-and-security",
+      "kind": "review-guide",
+      "title": "Personal data and security",
+      "content": "If personal data or sensitive information is processed, check the parties' roles, purposes, permitted instructions, security measures, incident handling, retention, deletion, and cross-border transfers. Specific duties are jurisdiction-dependent and cannot be established from this general guide.",
+      "reviewPrompts": [
+        "Does the document identify the data and permitted processing purpose?",
+        "Are security, breach notice, retention, deletion, and subprocessors addressed?",
+        "Are transfer locations and cooperation responsibilities clear?"
+      ],
+      "signals": ["personal data handled without clear roles", "no incident process", "unbounded retention", "unclear subcontractor access"],
+      "retrievalTerms": ["personal data", "personal information", "privacy", "data protection", "process data", "security", "breach", "incident", "retention", "delete data", "subprocessor", "cross-border transfer"],
+      "sourceIds": []
+    },
+    {
+      "id": "intellectual-property",
+      "kind": "review-guide",
+      "title": "Intellectual property and licence rights",
+      "content": "Check ownership and permitted use for pre-existing materials, newly created work, third-party materials, and deliverables. Identify whether the wording grants ownership or a licence and check duration, territory, users, modification, and sublicensing. Legal effect depends on applicable law.",
+      "reviewPrompts": [
+        "Who owns pre-existing and newly created intellectual property?",
+        "What rights are granted, to whom, for what purpose, and for how long?",
+        "Are third-party materials, open-source components, and usage restrictions addressed?"
+      ],
+      "signals": ["ownership transfer unclear", "licence scope undefined", "third-party rights unaddressed", "rights conflict with confidentiality or termination terms"],
+      "retrievalTerms": ["intellectual property", "ip", "copyright", "patent", "trademark", "work product", "ownership", "licence", "license", "royalty", "sublicense", "source code", "deliverable"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "representations-and-warranties",
+      "kind": "review-guide",
+      "title": "Representations, warranties, and undertakings",
+      "content": "Separate statements of present or past fact from promises about future performance. Check who gives each statement, its scope, duration, qualifications, and consequences. Do not infer a statutory warranty or its effect from general wording.",
+      "reviewPrompts": [
+        "Are factual statements and ongoing obligations distinguishable?",
+        "Are qualifications, exclusions, duration, and remedies described?",
+        "Do promises conflict with disclaimers or another clause?"
+      ],
+      "signals": ["absolute promise with no scope", "conflicting disclaimer", "unclear duration", "third-party facts represented without basis"],
+      "retrievalTerms": ["representation", "warranty", "warranties", "undertaking", "guarantee", "warrants", "represents", "compliance", "fitness", "defect", "merchantable"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "liability-and-indemnity",
+      "kind": "review-guide",
+      "title": "Liability limits, exclusions, and indemnities",
+      "content": "Check whether liability caps, excluded loss categories, exceptions, indemnity triggers, defence control, notice, mitigation, and settlement are stated and internally consistent. This guide cannot determine enforceability, fairness, or a suitable cap.",
+      "reviewPrompts": [
+        "Is a cap stated, and is its calculation period and base clear?",
+        "Do exclusions and carve-outs align across clauses?",
+        "For indemnities, are covered claims, process, control, and settlement described?"
+      ],
+      "signals": ["uncapped exposure", "broad indemnity without process", "cap and carve-out conflict", "exclusions that appear to remove core remedies"],
+      "retrievalTerms": ["liability", "liable", "limitation of liability", "liability cap", "indemnity", "indemnify", "indemnification", "damages", "consequential loss", "indirect loss", "carve-out", "aggregate"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "force-majeure-and-change",
+      "kind": "review-guide",
+      "title": "Force majeure and unexpected events",
+      "content": "Check the covered events, causation standard, notice, mitigation, affected duties, duration, and termination consequences. The phrase force majeure has no single universal effect; applicable law and the exact wording matter.",
+      "reviewPrompts": [
+        "Are qualifying events and exclusions clear?",
+        "Must the affected party notify and take reasonable steps to reduce impact?",
+        "What happens if the event continues for a defined period?"
+      ],
+      "signals": ["event list too broad or unclear", "no notice or mitigation process", "no long-stop consequence", "conflict with ordinary termination rights"],
+      "retrievalTerms": ["force majeure", "unforeseen event", "beyond control", "act of god", "delay", "disruption", "mitigate", "excuse performance", "supply chain"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "governing-law-and-disputes",
+      "kind": "review-guide",
+      "title": "Governing law and dispute resolution",
+      "content": "Check whether the text names a governing law and a dispute process, including forum or seat, escalation, arbitration or court choice, language, and interim relief. Naming a law or forum does not establish that the choice is effective or exclusive.",
+      "reviewPrompts": [
+        "Is the governing law identified without conflicting alternatives?",
+        "Is the dispute forum, seat, rules, and language clear where relevant?",
+        "Are negotiation or escalation steps compatible with urgent relief?"
+      ],
+      "signals": ["no stated dispute route", "conflicting courts or seats", "unclear arbitration rules", "uncertain interaction between escalation and filing deadlines"],
+      "retrievalTerms": ["governing law", "applicable law", "jurisdiction", "court", "courts", "dispute", "arbitration", "arbitral", "seat", "venue", "mediation", "forum", "exclusive jurisdiction"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "electronic-records-and-signatures",
+      "kind": "review-guide",
+      "title": "Electronic records, notices, and signatures",
+      "content": "Check how electronic execution, delivery, notices, identity, record retention, and receipt are handled. International model laws and conventions address electronic communications in defined ways, but domestic adoption and applicable conditions must be checked.",
+      "reviewPrompts": [
+        "Does the agreement specify acceptable signing and notice methods?",
+        "Can the sender identify when a notice is sent and received?",
+        "Are required records retained and accessible?"
+      ],
+      "signals": ["electronic notice destination unclear", "no receipt mechanism", "signature method not defined where it matters"],
+      "retrievalTerms": ["electronic signature", "e-signature", "digital signature", "electronic communications", "email notice", "notice", "receipt", "data message", "writing", "signed electronically"],
+      "sourceIds": ["uncitral-mlec", "uncitral-electronic-communications-2005"]
+    },
+    {
+      "id": "boilerplate-and-document-consistency",
+      "kind": "review-guide",
+      "title": "Amendments, assignment, notices, and consistency",
+      "content": "Check amendment and waiver procedures, assignment or subcontracting, order of precedence, entire-agreement wording, severability, notices, and referenced schedules. These clauses should be read together; inconsistent names, dates, terms, or cross-references are useful review flags.",
+      "reviewPrompts": [
+        "Is there a clear order of precedence for conflicting documents?",
+        "Are changes and waivers required to be recorded in a defined way?",
+        "Do clause references, defined terms, dates, and party names match?"
+      ],
+      "signals": ["broken cross-reference", "conflicting schedule and main text", "unclear assignment permission", "amendment method conflicts with electronic signing"],
+      "retrievalTerms": ["amendment", "amend", "waiver", "assignment", "assign", "subcontract", "entire agreement", "order of precedence", "severability", "notices", "notice address", "schedule", "appendix", "annex", "defined term"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "correspondence-and-notices",
+      "kind": "review-guide",
+      "title": "Letters, requests, and formal notices",
+      "content": "For letters and notices, check whether the sender, recipient, date, purpose, requested action, and any response deadline are clear. Confirm that referenced attachments are present and that the extracted text preserves names and dates accurately.",
+      "reviewPrompts": [
+        "Are the sender, recipient, purpose, and important dates identifiable?",
+        "Is the requested action or response deadline clear?",
+        "Are referenced attachments or enclosures included?"
+      ],
+      "signals": ["letter or request", "formal notice", "recipient and sender details", "response deadline"],
+      "retrievalTerms": ["letter", "request letter", "cover letter", "internship application", "internship coordinator", "dear sir", "dear madam", "to whom it may concern", "sincerely", "regards", "formal notice", "response deadline", "enclosure"],
+      "sourceIds": []
+    },
+    {
+      "id": "international-sale-of-goods",
+      "kind": "scope-note",
+      "title": "International sale of goods: limited CISG reference",
+      "content": "The CISG is a treaty concerning qualifying international sales of goods, not a general contract code. UNCITRAL describes rules on formation, seller and buyer obligations, and remedies. Consumer sales, services, certain goods, validity questions, property effects, and other matters may fall outside its scope. Verify contracting-state status, transaction type, exclusions, declarations, and choice-of-law context before relying on it.",
+      "reviewPrompts": [
+        "Is this actually a cross-border sale of goods rather than a service or consumer transaction?",
+        "Are party locations, treaty status, exclusions, and any choice of law known?"
+      ],
+      "signals": ["goods sale", "cross-border buyer and seller", "delivery and conformity obligations", "CISG or Vienna Convention mentioned"],
+      "retrievalTerms": ["cisg", "vienna convention", "international sale", "sale of goods", "goods", "buyer", "seller", "delivery", "conformity", "fundamental breach"],
+      "sourceIds": ["uncitral-cisg"]
+    },
+    {
+      "id": "contract-type-and-applicability",
+      "kind": "scope-note",
+      "title": "Identify transaction type before applying a checklist",
+      "content": "First describe the apparent transaction using only the document: for example, sale of goods, services, licence, employment, lease, financing, or consumer purchase. The text may not reveal whether parties are businesses or consumers, where they are located, or which mandatory rules apply. Do not select or infer governing law from names, currency, addresses, or a source match alone.",
+      "reviewPrompts": [
+        "What transaction type does the document appear to describe, and which wording supports that classification?",
+        "Does the document identify whether each party acts as a business or consumer?",
+        "Which applicability facts are unknown and would need confirmation?"
+      ],
+      "signals": ["consumer and business roles unclear", "cross-border parties", "regulated transaction", "document combines services and goods", "transaction type is ambiguous"],
+      "retrievalTerms": ["consumer", "business", "commercial", "transaction", "sale", "service agreement", "employment agreement", "lease", "rental", "loan", "financing", "cross-border", "governing law", "applicable law"],
+      "sourceIds": []
+    },
+    {
+      "id": "insurance-and-risk-transfer",
+      "kind": "review-guide",
+      "title": "Insurance requirements and risk allocation",
+      "content": "Where the text requires insurance, check policy type, coverage limits, duration, evidence of cover, notice of cancellation, and how insurance relates to indemnity and liability clauses. The document cannot establish that a policy exists, covers a loss, or meets legal requirements.",
+      "reviewPrompts": [
+        "Are required policy types, limits, and coverage periods stated?",
+        "Does the agreement require evidence of cover or notice of material changes?",
+        "Do insurance obligations align with indemnity, liability caps, and allocated risks?"
+      ],
+      "signals": ["unspecified coverage limits", "insurance duration does not match contract term", "insurance clause conflicts with indemnity", "document assumes coverage without evidence"],
+      "retrievalTerms": ["insurance", "insured", "insurer", "coverage", "policy", "premium", "certificate of insurance", "additional insured", "professional indemnity", "public liability", "risk transfer"],
+      "sourceIds": []
+    },
+    {
+      "id": "service-levels-and-remedies",
+      "kind": "review-guide",
+      "title": "Service levels, service credits, and remedies",
+      "content": "For ongoing services, check whether performance measures have definitions, measurement windows, exclusions, reporting, and a remedy process. Compare service credits or remedies with liability limits and termination rights without assuming that any particular remedy is legally required.",
+      "reviewPrompts": [
+        "Are availability, response, or delivery targets measurable?",
+        "Are measurement periods, exclusions, reporting, and escalation defined?",
+        "Do credits, damages, liability caps, and termination rights fit together?"
+      ],
+      "signals": ["undefined uptime or response target", "unclear measurement method", "service credits are sole remedy without clear wording", "service-level remedy conflicts with liability clause"],
+      "retrievalTerms": ["service level", "sla", "uptime", "availability", "response time", "resolution time", "service credit", "performance target", "support hours", "remedy"],
+      "sourceIds": []
+    },
+    {
+      "id": "audit-records-and-cooperation",
+      "kind": "review-guide",
+      "title": "Audit, records, and cooperation obligations",
+      "content": "Where a party has audit or inspection rights, check purpose, scope, notice, frequency, access safeguards, confidentiality, cost allocation, and handling of findings. Identify broad or unclear access wording as a question; do not infer statutory audit rights.",
+      "reviewPrompts": [
+        "What records or systems may be inspected and for what purpose?",
+        "Are notice, frequency, business-hour, confidentiality, and security limits stated?",
+        "Who bears audit costs and how are findings or remediation handled?"
+      ],
+      "signals": ["unbounded access to systems", "no confidentiality safeguards", "unclear audit cost allocation", "no process for findings"],
+      "retrievalTerms": ["audit", "inspection", "records", "books", "access rights", "compliance review", "remediation", "cooperation", "retention of records"],
+      "sourceIds": []
+    },
+    {
+      "id": "exclusivity-and-restrictive-covenants",
+      "kind": "review-guide",
+      "title": "Exclusivity, non-solicitation, and restrictive covenants",
+      "content": "If the document restricts competition, solicitation, hiring, or work for others, identify who is restricted, the activities, duration, territory, affected customers or workers, exceptions, and remedies. Enforceability and statutory limits vary substantially by jurisdiction and context; do not label a restriction valid or invalid.",
+      "reviewPrompts": [
+        "Which party and activities are restricted, and for how long and where?",
+        "Are affiliates, customers, employees, and existing relationships defined?",
+        "Are exceptions and consequences clear, and what local-law review is needed?"
+      ],
+      "signals": ["restriction has no clear end date", "unclear affected persons or activities", "broad restriction extends beyond the stated relationship", "penalty or remedy is unclear"],
+      "retrievalTerms": ["exclusive", "exclusivity", "non-compete", "noncompete", "non-solicitation", "nonsolicitation", "restrictive covenant", "poach", "solicit employees", "solicit customers", "restraint of trade"],
+      "sourceIds": []
+    },
+    {
+      "id": "employment-and-independent-contractor",
+      "kind": "scope-note",
+      "title": "Employment and independent-contractor wording",
+      "content": "For documents describing work relationships, compare labels with the obligations actually written, such as control, hours, equipment, substitution, exclusivity, and payment. A contract label alone does not determine legal status; classification tests and mandatory worker protections depend on jurisdiction and facts.",
+      "reviewPrompts": [
+        "Does the document describe control over when, where, and how work is done?",
+        "Are substitution, equipment, exclusivity, benefits, and payment responsibilities stated?",
+        "What factual and jurisdiction-specific review is needed before classifying the relationship?"
+      ],
+      "signals": ["contractor label with employee-like controls", "unclear responsibility for taxes or benefits", "exclusivity combined with close supervision"],
+      "retrievalTerms": ["employment", "employee", "employer", "independent contractor", "freelancer", "worker", "working hours", "supervision", "benefits", "payroll", "substitution"],
+      "sourceIds": []
+    },
+    {
+      "id": "loan-and-credit-terms",
+      "kind": "review-guide",
+      "title": "Loans, credit, and repayment terms",
+      "content": "For financing documents, identify the principal, currency, interest or pricing method, payment schedule, fees, default triggers, acceleration, security, and early repayment terms. Calculations and compliance cannot be confirmed without the full agreement, transaction facts, and applicable law.",
+      "reviewPrompts": [
+        "Can the amount, rate, compounding method, and payment dates be determined?",
+        "Are default, cure, acceleration, fees, and prepayment terms internally consistent?",
+        "Are collateral and guarantor obligations clearly identified?"
+      ],
+      "signals": ["interest calculation is unclear", "fees are open-ended", "default trigger is vague", "acceleration and cure periods conflict", "guarantor scope is unclear"],
+      "retrievalTerms": ["loan", "lender", "borrower", "principal", "interest rate", "compound interest", "repayment", "installment", "default", "acceleration", "security interest", "collateral", "guarantor", "prepayment"],
+      "sourceIds": []
+    }
+  ],
+  "glossary": [
+    {
+      "id": "term-indemnity",
+      "term": "Indemnity",
+      "definition": "A contractual promise concerning specified losses, costs, or claims. The scope, trigger, procedure, and legal effect depend on the wording and applicable law.",
+      "retrievalTerms": ["indemnity", "indemnify", "indemnification", "hold harmless"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-force-majeure",
+      "term": "Force majeure",
+      "definition": "A clause addressing specified events that may affect performance. The phrase does not have one universal meaning; the clause text and applicable law matter.",
+      "retrievalTerms": ["force majeure", "act of god", "unforeseen event", "beyond control"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-governing-law",
+      "term": "Governing law",
+      "definition": "The law a contract states should govern its interpretation or related questions, subject to applicable rules about whether that choice is effective and what it covers.",
+      "retrievalTerms": ["governing law", "applicable law", "choice of law"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "term-jurisdiction",
+      "term": "Jurisdiction clause",
+      "definition": "A clause identifying a court or dispute forum. Its meaning and effect depend on its wording, the forum, and applicable law.",
+      "retrievalTerms": ["jurisdiction", "forum", "court", "exclusive jurisdiction"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-arbitration",
+      "term": "Arbitration clause",
+      "definition": "A clause referring disputes to a private arbitral process. Check the rules, seat, appointment process, language, scope, and any interaction with court remedies.",
+      "retrievalTerms": ["arbitration", "arbitral", "arbitrator", "seat", "arbitration rules"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-arbitration-model-law"]
+    },
+    {
+      "id": "term-liquidated-damages",
+      "term": "Liquidated damages",
+      "definition": "A contract term that specifies an amount or method for calculating payment following a defined event. Whether it is enforceable or treated as a penalty varies by jurisdiction and facts.",
+      "retrievalTerms": ["liquidated damages", "delay damages", "penalty", "fixed damages"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-severability",
+      "term": "Severability",
+      "definition": "A clause that addresses what should happen if part of an agreement is held ineffective or cannot be applied. It does not guarantee that the remainder will be preserved.",
+      "retrievalTerms": ["severability", "severable", "invalid provision", "unenforceable provision"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-entire-agreement",
+      "term": "Entire-agreement clause",
+      "definition": "A clause describing whether the written document is intended to contain the parties' agreement and how earlier statements or documents are treated. Its effect varies with applicable law and context.",
+      "retrievalTerms": ["entire agreement", "whole agreement", "supersedes prior agreement", "prior representations"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-representation",
+      "term": "Representation",
+      "definition": "A statement, often about an existing or past fact, made in connection with an agreement. Classification and remedies depend on wording, context, and applicable law.",
+      "retrievalTerms": ["representation", "represents", "statement of fact"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-warranty",
+      "term": "Warranty",
+      "definition": "A contractual assurance or promise about a matter such as quality or performance. Do not infer the available remedy or statutory effect from the label alone.",
+      "retrievalTerms": ["warranty", "warranties", "warrants", "quality guarantee"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "term-confidentiality",
+      "term": "Confidentiality",
+      "definition": "Contractual restrictions on using or disclosing specified information. Check scope, permitted use, exceptions, safeguards, duration, and return or deletion.",
+      "retrievalTerms": ["confidentiality", "confidential information", "non-disclosure", "nda"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-renewal",
+      "term": "Automatic renewal",
+      "definition": "A term that extends an agreement for another period unless a party gives notice within a specified window. Check the dates, notice method, period, and cancellation process.",
+      "retrievalTerms": ["automatic renewal", "auto-renew", "renewal term", "renewal notice"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-electronic-signature",
+      "term": "Electronic signature",
+      "definition": "An electronic method associated with a record or signatory to indicate signing. Legal recognition and required reliability depend on applicable law and circumstances.",
+      "retrievalTerms": ["electronic signature", "e-signature", "digital signature", "signed electronically"],
+      "sourceIds": ["uncitral-mlec", "uncitral-electronic-communications-2005"]
+    },
+    {
+      "id": "term-consideration",
+      "term": "Consideration",
+      "definition": "In some common-law systems, a concept concerning the value exchanged in support of certain promises. It is not a universal contract requirement; do not apply it without knowing the governing law.",
+      "retrievalTerms": ["consideration", "value exchanged", "bargained-for exchange"],
+      "sourceIds": []
+    },
+    {
+      "id": "term-condition-precedent",
+      "term": "Condition precedent",
+      "definition": "An event or requirement that the document states must occur before a specified obligation or right becomes operative. Identify the condition, responsible party, deadline, and consequence if it is not met.",
+      "retrievalTerms": ["condition precedent", "subject to", "provided that", "effective upon", "satisfaction of condition"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-cure-period",
+      "term": "Cure period",
+      "definition": "A stated period in which a party may correct a specified failure before a further consequence follows. Check the trigger, length, notice, and whether the failure can practically be corrected.",
+      "retrievalTerms": ["cure period", "right to cure", "remedy breach", "rectify", "remediation period"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-material-breach",
+      "term": "Material breach",
+      "definition": "A contractual phrase used to describe a significant failure, but its meaning and consequences depend on the wording and applicable law. Check whether the document defines it or links it to remedies.",
+      "retrievalTerms": ["material breach", "fundamental breach", "serious breach"],
+      "sourceIds": ["unidroit-picc-2016", "uncitral-cisg"]
+    },
+    {
+      "id": "term-liability-cap",
+      "term": "Liability cap",
+      "definition": "A contractual limit on some categories or amounts of liability. Check the calculation basis, time period, covered claims, exclusions, and relationship to indemnities; legal effect is jurisdiction-dependent.",
+      "retrievalTerms": ["liability cap", "cap on liability", "aggregate liability", "maximum liability", "limitation of liability"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-exclusivity",
+      "term": "Exclusivity",
+      "definition": "A commitment that may restrict a party from dealing with others in a defined way. Check the restricted activities, parties, duration, territory, exceptions, and applicable competition or employment rules.",
+      "retrievalTerms": ["exclusivity", "exclusive", "exclusive dealing", "sole supplier", "sole distributor"],
+      "sourceIds": []
+    },
+    {
+      "id": "term-survival",
+      "term": "Survival clause",
+      "definition": "A term identifying obligations that continue after termination or expiry. Check which obligations continue and for how long; do not infer that all obligations survive.",
+      "retrievalTerms": ["survive termination", "survival", "survive expiration", "continuing obligations"],
+      "sourceIds": ["unidroit-picc-2016"]
+    },
+    {
+      "id": "term-service-level",
+      "term": "Service-level agreement",
+      "definition": "A set of measurable service targets and related measurement or remedy terms. Check definitions, measurement windows, exclusions, reporting, and consequences for missed targets.",
+      "retrievalTerms": ["service level agreement", "sla", "uptime", "availability target", "service credits"],
+      "sourceIds": []
+    },
+    {
+      "id": "term-audit-right",
+      "term": "Audit right",
+      "definition": "A contractual right to inspect specified records, systems, or processes. Check scope, purpose, notice, frequency, confidentiality, security, and cost allocation.",
+      "retrievalTerms": ["audit right", "inspection right", "audit records", "books and records"],
+      "sourceIds": []
+    },
+    {
+      "id": "term-arbitration-agreement",
+      "term": "Arbitration agreement",
+      "definition": "An agreement to submit specified disputes to arbitration. Check scope, rules, seat, appointment method, language, and court-support terms; recognition and effect depend on applicable law.",
+      "retrievalTerms": ["arbitration agreement", "arbitration clause", "arbitral tribunal", "arbitration seat"],
+      "sourceIds": ["uncitral-arbitration-model-law"]
+    }
+  ]
+}
